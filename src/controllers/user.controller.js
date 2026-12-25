@@ -39,7 +39,7 @@ const getAllUsers = asyncHandler(async (req, res) => {
     const users = await User.find({
         _id: {$ne: req.user.id},
         username: {$ne: null},
-    }).select("username avatar")
+    }).select("username avatar publicKey")
 
     return res
         .status(200)
@@ -52,7 +52,29 @@ const getAllUsers = asyncHandler(async (req, res) => {
         )
 })
 
+const updatePublicKey = asyncHandler(async(req, res) => {
+    const {publicKey} = req.body
+    if(!publicKey){
+        throw new ApiError(400, "Public key is required.")
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(req.user._id, {publicKey}, {new: true})
+    if(!updatedUser){
+        throw new ApiError(500, "Failed to save public key.")
+    }
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(
+                200,
+                {publicKey: updatedUser.publicKey},
+                "Public Key updated successfuly."
+            )
+        )
+})
+
 export {
     setUsername,
-    getAllUsers
+    getAllUsers,
+    updatePublicKey
 }

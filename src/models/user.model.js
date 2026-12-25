@@ -13,6 +13,10 @@ const userSchema = new Schema(
             maxlength: 20,
             sparse: true //allows many docs to have 'null' username (verified but not entered username yet state)
         },
+        publicKey: { //user's public key
+            type: String,
+            required: false
+        },
         email: {
             type: String,
             required: true,

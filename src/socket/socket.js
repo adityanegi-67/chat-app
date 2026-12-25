@@ -34,15 +34,16 @@ const initSocket = (server) => {
     })
 
     io.on('connection', (socket) => {
-        console.log("Socket connected : ", socket.id, "user : ", socket.username)
+        console.log("Socket connected : ", socket.id, "user : ", socket.user.username)
         userSocketMap[socket.user._id] = socket.id
 
-        socket.on("sendMessage", async({receiverId, content}) => {
+        socket.on("sendMessage", async({receiverId, ciphertext, iv}) => {
             try{
                 const message = await Message.create({
                     sender: socket.user._id,
                     receiver: receiverId,
-                    content
+                    ciphertext,
+                    iv
                 })
 
                 //always send back to the sender, so their own UI updates

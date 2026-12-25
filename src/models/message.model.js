@@ -13,9 +13,12 @@ const messageSchema = new Schema(
             ref: "User",
             required: true
         },
-        content: {
+        ciphertext: {
             type: String,
-            trim: true,
+            required: true,
+        },
+        iv: {
+            type: String,
             required: true
         }
     },
