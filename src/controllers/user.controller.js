@@ -73,8 +73,34 @@ const updatePublicKey = asyncHandler(async(req, res) => {
         )
 })
 
+const savePushSubscription = asyncHandler(async(req, res) => {
+    const subscription = req.body
+    if(!subscription?.endpoint){
+        throw new ApiError(400, "Invalid subscription object for web-push")
+    }
+
+    const updateduser = await User.findByIdAndUpdate(
+        req.user._id,
+        {
+            $addToSet: {pushSubscriptions: subscription}
+        }
+    )
+    if(!updateduser){
+        throw new ApiError(500, "Failed to save subscription.")
+    }
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            {},
+            "Subscription object saved successfully."
+        )
+    )
+})
+
 export {
     setUsername,
     getAllUsers,
-    updatePublicKey
+    updatePublicKey,
+    savePushSubscription
 }

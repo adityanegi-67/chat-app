@@ -8,7 +8,7 @@ app.use(express.json({ //to accept json
 }))
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: ["http://localhost:5173", "https://chatup-client.vercel.app"],
   credentials: true,
 }))
 
